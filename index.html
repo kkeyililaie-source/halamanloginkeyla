@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Keyla</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #031526, #075477, #0b9bb5);
+    color: white;
+}
+
+/* ANIMASI GELEMBUNG */
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    animation: naik 10s infinite ease-in;
+}
+
+.b1 { width: 45px; height: 45px; left: 10%; }
+.b2 { width: 25px; height: 25px; left: 30%; animation-delay: 2s; }
+.b3 { width: 65px; height: 65px; left: 70%; animation-delay: 4s; }
+.b4 { width: 35px; height: 35px; left: 90%; animation-delay: 1s; }
+
+@keyframes naik {
+    0% { transform: translateY(0); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* KOTAK LOGIN */
+.login-box {
+    width: 90%;
+    max-width: 380px;
+    padding: 40px 28px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 25px;
+    text-align: center;
+    position: relative;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: muncul 1s ease;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TOMBOL CLOSE */
+.close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 29px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.close:hover {
+    color: #ff8585;
+    transform: rotate(90deg);
+}
+
+.icon {
+    font-size: 43px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 13px;
+    color: #d5edf5;
+    margin-bottom: 25px;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255,255,255,0.9);
+    color: #123;
+}
+
+input:focus {
+    border: 2px solid #4de4ed;
+    box-shadow: 0 0 10px #4de4ed;
+}
+
+/* TOMBOL LOGIN */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 17px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #00b4d8, #38d6dc);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 18px rgba(56,214,220,0.6);
+}
+
+#error {
+    color: #ffc4c4;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #c5e9f2;
+    letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- GELEMBUNG -->
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+<div class="bubble b4"></div>
+
+<div class="login-box">
+
+    <!-- CLOSE KEMBALI KE HALAMAN UTAMA -->
+    <a href="index.html" class="close" title="Kembali">×</a>
+
+    <div class="icon">🌊</div>
+
+    <h2>WELCOME!</h2>
+    <p>Login to explore my personal website</p>
+
+    <form onsubmit="login(event)">
+
+        <input type="text"
+        id="username"
+        placeholder="Enter Username"
+        required>
+
+        <input type="password"
+        id="password"
+        placeholder="Enter Password"
+        required>
+
+        <button type="submit">LOGIN</button>
+
+    </form>
+
+    <div id="error"></div>
+
+    <div class="footer">
+        ✦ MY PERSONAL CV ✦
+    </div>
+
+</div>
+
+<script>
+function login(event) {
+    event.preventDefault();
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    if (username === "keyla s" && password === "12345") {
+
+        // MENUJU HALAMAN MENU CV
+        window.location.href = "https://kkeyililaie-source.github.io/keyla-Salahabilla-kumpulan-cv/";
+
+    } else {
+
+        document.getElementById("error").innerText =
+        "Username atau password salah!";
+
+    }
+}
+</script>
+
+</body>
+</html>
